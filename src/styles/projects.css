@@ -276,6 +276,27 @@
   pointer-events: none;
 }
 
+.project-card-interactive {
+  cursor: pointer;
+}
+
+.project-card-interactive:focus-visible {
+  border-color: rgba(245, 216, 75, 0.32);
+  box-shadow:
+    0 0 0 1px rgba(245, 216, 75, 0.16),
+    0 28px 90px -52px rgba(0, 0, 0, 0.9);
+  outline: none;
+}
+
+.project-card-gallery-hint {
+  color: rgba(245, 216, 75, 0.9);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding-top: 0.2rem;
+  text-transform: uppercase;
+}
+
 .project-card-showcase {
   padding: 0;
 }
@@ -306,4 +327,197 @@
 
 .project-empty {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.project-gallery-overlay {
+  align-items: center;
+  background: rgba(2, 6, 15, 0.84);
+  backdrop-filter: blur(14px);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1.25rem;
+  position: fixed;
+  z-index: 90;
+}
+
+.project-gallery-dialog {
+  background:
+    linear-gradient(180deg, rgba(9, 18, 33, 0.98), rgba(7, 16, 31, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.8rem;
+  box-shadow: 0 40px 120px -56px rgba(0, 0, 0, 0.95);
+  max-width: 72rem;
+  padding: 1.1rem;
+  position: relative;
+  width: min(100%, 72rem);
+}
+
+.project-gallery-close {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  color: rgba(248, 250, 252, 0.86);
+  cursor: pointer;
+  display: inline-flex;
+  height: 2.5rem;
+  justify-content: center;
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  width: 2.5rem;
+}
+
+.project-gallery-close svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.project-gallery-header {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.4rem 3rem 1rem 0.2rem;
+}
+
+.project-gallery-eyebrow {
+  color: rgba(245, 216, 75, 0.92);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.project-gallery-title {
+  color: #f8fafc;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin: 0.35rem 0 0;
+}
+
+.project-gallery-counter {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.project-gallery-stage {
+  position: relative;
+}
+
+.project-gallery-image-frame {
+  background: #08101d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.3rem;
+  min-height: 24rem;
+  overflow: hidden;
+}
+
+.project-gallery-image {
+  display: block;
+  height: min(72vh, 44rem);
+  object-fit: contain;
+  width: 100%;
+}
+
+.project-gallery-nav {
+  align-items: center;
+  background: rgba(7, 16, 31, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  color: rgba(248, 250, 252, 0.9);
+  cursor: pointer;
+  display: inline-flex;
+  height: 3rem;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  z-index: 2;
+}
+
+.project-gallery-nav svg {
+  height: 1.2rem;
+  width: 1.2rem;
+}
+
+.project-gallery-nav-left {
+  left: 1.35rem;
+}
+
+.project-gallery-nav-right {
+  right: 1.35rem;
+}
+
+.project-gallery-thumbs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+.project-gallery-thumb {
+  background: #08101d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  cursor: pointer;
+  flex: 0 0 6rem;
+  overflow: hidden;
+  padding: 0;
+}
+
+.project-gallery-thumb-active {
+  border-color: rgba(245, 216, 75, 0.4);
+  box-shadow: 0 0 0 1px rgba(245, 216, 75, 0.14);
+}
+
+.project-gallery-thumb-image {
+  display: block;
+  height: 4.25rem;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .project-gallery-dialog {
+    padding: 0.9rem;
+  }
+
+  .project-gallery-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-right: 3rem;
+  }
+
+  .project-gallery-stage {
+    position: relative;
+  }
+
+  .project-gallery-nav {
+    bottom: 1.35rem;
+    position: absolute;
+    top: auto;
+    transform: none;
+  }
+
+  .project-gallery-nav-left {
+    left: 1.35rem;
+  }
+
+  .project-gallery-nav-right {
+    right: 1.35rem;
+  }
+
+  .project-gallery-image-frame {
+    min-height: 18rem;
+  }
+
+  .project-gallery-image {
+    height: min(56vh, 28rem);
+  }
 }

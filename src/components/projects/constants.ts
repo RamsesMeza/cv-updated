@@ -1,6 +1,9 @@
 import { TECH_STACK } from "../hero/constants";
 import type { TechName } from "../hero/types";
 import type { ProjectItem, ProjectKind } from "./types";
+import devPulseDashboardImage from "../../assets/projects/devpulse-dashboard.svg";
+import devPulseDashboardAnalyticsImage from "../../assets/projects/devpulse-dashboard-analytics.svg";
+import devPulseDashboardMobileImage from "../../assets/projects/devpulse-dashboard-mobile.svg";
 
 export const PROJECT_KIND_LABELS: Record<ProjectKind, string> = {
   "back-end": "Back end",
@@ -19,6 +22,25 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Panel analítico para seguir releases, métricas de producto y actividad de usuarios en tiempo real.",
     tech: ["react", "ts", "vite", "zustand"],
+    variant: "showcase",
+    image: {
+      alt: "Vista principal del dashboard DevPulse con métricas y tarjetas de seguimiento.",
+      src: devPulseDashboardImage,
+    },
+    gallery: [
+      {
+        alt: "Vista principal del dashboard DevPulse con métricas y tarjetas de seguimiento.",
+        src: devPulseDashboardImage,
+      },
+      {
+        alt: "Vista de analítica avanzada de DevPulse con gráficos comparativos.",
+        src: devPulseDashboardAnalyticsImage,
+      },
+      {
+        alt: "Vista responsive de DevPulse con panel móvil y resumen ejecutivo.",
+        src: devPulseDashboardMobileImage,
+      },
+    ],
   },
   {
     id: "bookings-core-api",

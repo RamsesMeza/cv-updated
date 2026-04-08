@@ -16,9 +16,12 @@ export interface ProjectItem {
   tech: TechName[];
   variant?: ProjectCardVariant;
   image?: ProjectImage;
+  gallery?: ProjectImage[];
 }
 
 export interface ProjectCardProps {
   project: ProjectItem;
   techLabels: Record<TechName, string>;
+  hasGallery?: boolean;
+  onOpenGallery?: (project: ProjectItem) => void;
 }

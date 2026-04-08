@@ -7,7 +7,8 @@ import {
   TECH_LABELS,
 } from "./constants";
 import ProjectCard from "./ProjectCard";
-import type { ProjectKind } from "./types";
+import ProjectGalleryModal from "./ProjectGalleryModal";
+import type { ProjectImage, ProjectItem, ProjectKind } from "./types";
 import type { TechName } from "../hero/types";
 
 type ProjectKindFilter = "all" | ProjectKind;
@@ -19,16 +20,29 @@ const normalizeSearch = (value: string): string =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 
+const getProjectGalleryImages = (project: ProjectItem): ProjectImage[] => {
+  if (project.gallery && project.gallery.length > 0) {
+    return project.gallery;
+  }
+
+  return project.image ? [project.image] : [];
+};
+
 const ProjectSection = () => {
   const [searchValue, setSearchValue] = useState("");
   const [activeKind, setActiveKind] = useState<ProjectKindFilter>("all");
   const [isKindFilterOpen, setIsKindFilterOpen] = useState(false);
   const [activeTechFilters, setActiveTechFilters] = useState<TechName[]>([]);
   const [isTechFilterOpen, setIsTechFilterOpen] = useState(false);
+  const [activeGalleryProject, setActiveGalleryProject] = useState<ProjectItem | null>(null);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const kindFilterRef = useRef<HTMLDivElement | null>(null);
   const techFilterRef = useRef<HTMLDivElement | null>(null);
   const deferredSearchValue = useDeferredValue(searchValue);
   const normalizedSearch = normalizeSearch(deferredSearchValue);
+  const activeGalleryImages = activeGalleryProject
+    ? getProjectGalleryImages(activeGalleryProject)
+    : [];
 
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent): void => {
@@ -45,6 +59,21 @@ const ProjectSection = () => {
       if (event.key === "Escape") {
         setIsKindFilterOpen(false);
         setIsTechFilterOpen(false);
+        setActiveGalleryProject(null);
+      }
+
+      if (!activeGalleryProject || activeGalleryImages.length <= 1) {
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        setActiveGalleryIndex((current) => (current + 1) % activeGalleryImages.length);
+      }
+
+      if (event.key === "ArrowLeft") {
+        setActiveGalleryIndex((current) =>
+          (current - 1 + activeGalleryImages.length) % activeGalleryImages.length,
+        );
       }
     };
 
@@ -55,7 +84,20 @@ const ProjectSection = () => {
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("keydown", handleEscape);
     };
-  }, []);
+  }, [activeGalleryImages.length, activeGalleryProject]);
+
+  useEffect(() => {
+    if (!activeGalleryProject) {
+      return;
+    }
+
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, [activeGalleryProject]);
 
   const toggleTechFilter = (techName: TechName): void => {
     setActiveTechFilters((current) =>
@@ -73,6 +115,17 @@ const ProjectSection = () => {
         : `${activeTechFilters.length} tecnologías seleccionadas`;
   const kindFilterLabel =
     activeKind === "all" ? "Todo" : PROJECT_KIND_LABELS[activeKind];
+
+  const openProjectGallery = (project: ProjectItem): void => {
+    const images = getProjectGalleryImages(project);
+
+    if (images.length === 0) {
+      return;
+    }
+
+    setActiveGalleryProject(project);
+    setActiveGalleryIndex(0);
+  };
 
   const filteredProjects = PROJECTS.filter((project) => {
     const matchesKind = activeKind === "all" || project.kind === activeKind;
@@ -303,6 +356,8 @@ const ProjectSection = () => {
             {filteredProjects.map((project) => (
               <ProjectCard
                 key={project.id}
+                hasGallery={getProjectGalleryImages(project).length > 0}
+                onOpenGallery={openProjectGallery}
                 project={project}
                 techLabels={TECH_LABELS}
               />
@@ -314,6 +369,28 @@ const ProjectSection = () => {
             filtros.
           </div>
         )}
+
+        {activeGalleryProject && activeGalleryImages.length > 0 ? (
+          <ProjectGalleryModal
+            currentIndex={activeGalleryIndex}
+            images={activeGalleryImages}
+            projectName={activeGalleryProject.name}
+            onClose={() => setActiveGalleryProject(null)}
+            onNext={() =>
+              setActiveGalleryIndex(
+                (current) => (current + 1) % activeGalleryImages.length,
+              )
+            }
+            onPrevious={() =>
+              setActiveGalleryIndex(
+                (current) =>
+                  (current - 1 + activeGalleryImages.length) %
+                  activeGalleryImages.length,
+              )
+            }
+            onSelectIndex={setActiveGalleryIndex}
+          />
+        ) : null}
       </div>
     </section>
   );
