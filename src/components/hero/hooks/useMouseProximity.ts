@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import type { ContainerBounds, MousePosition } from "../types";
+import type { MousePosition } from "../types";
 
 interface UseMouseProximityResult {
   mousePosition: MousePosition;
-  containerBounds: ContainerBounds;
   interactionEnabled: boolean;
 }
 
@@ -15,10 +14,6 @@ export const useMouseProximity = (
     x: 0,
     y: 0,
     active: false,
-  });
-  const [containerBounds, setContainerBounds] = useState<ContainerBounds>({
-    width: 0,
-    height: 0,
   });
   const [interactionEnabled, setInteractionEnabled] = useState(false);
 
@@ -57,14 +52,6 @@ export const useMouseProximity = (
       return;
     }
 
-    const updateBounds = (): void => {
-      const rect = node.getBoundingClientRect();
-      setContainerBounds({
-        width: rect.width,
-        height: rect.height,
-      });
-    };
-
     const schedulePointerUpdate = (clientX: number, clientY: number): void => {
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
@@ -72,10 +59,6 @@ export const useMouseProximity = (
 
       frameRef.current = window.requestAnimationFrame(() => {
         const rect = node.getBoundingClientRect();
-        setContainerBounds({
-          width: rect.width,
-          height: rect.height,
-        });
         setMousePosition({
           x: clientX - rect.left,
           y: clientY - rect.top,
@@ -115,17 +98,6 @@ export const useMouseProximity = (
       }));
     };
 
-    updateBounds();
-
-    let resizeObserver: ResizeObserver | null = null;
-
-    if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(() => {
-        updateBounds();
-      });
-      resizeObserver.observe(node);
-    }
-
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerleave", handleWindowLeave);
 
@@ -134,7 +106,6 @@ export const useMouseProximity = (
         window.cancelAnimationFrame(frameRef.current);
       }
 
-      resizeObserver?.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handleWindowLeave);
     };
@@ -142,7 +113,6 @@ export const useMouseProximity = (
 
   return {
     mousePosition,
-    containerBounds,
     interactionEnabled,
   };
 };

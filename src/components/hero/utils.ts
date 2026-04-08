@@ -1,40 +1,9 @@
 import type { CSSProperties } from "react";
 import { MOUSE_PROXIMITY_RADIUS, TECH_CLOUD_SEQUENCE } from "./constants";
-import type {
-  CountdownTime,
-  IconCenter,
-  MousePosition,
-  TechCloudItem,
-  TechItem,
-} from "./types";
+import type { IconCenter, MousePosition, TechCloudItem, TechItem } from "./types";
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(Math.max(value, min), max);
-
-const seededValue = (seed: number): number => {
-  const raw = Math.sin(seed * 999.91) * 43758.5453;
-  return raw - Math.floor(raw);
-};
-
-const padUnit = (value: number): string => value.toString().padStart(2, "0");
-
-export const getCountdownTime = (targetDate: Date, now = new Date()): CountdownTime => {
-  const remainingMs = Math.max(targetDate.getTime() - now.getTime(), 0);
-  const totalSeconds = Math.floor(remainingMs / 1000);
-
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return {
-    days: padUnit(days),
-    hours: padUnit(hours),
-    minutes: padUnit(minutes),
-    seconds: padUnit(seconds),
-    isComplete: remainingMs === 0,
-  };
-};
 
 export const generateTechCloud = (
   items: readonly TechItem[],
@@ -47,10 +16,7 @@ export const generateTechCloud = (
 
     return {
       ...item,
-      id: `${item.name}-${index}`,
-      floatDistance: 3 + seededValue(seed * 8.17) * 4,
-      floatDuration: 12 + seededValue(seed * 9.41) * 12,
-      floatDelay: seededValue(seed * 10.37) * -10,
+      id: `${item.name}-${seed}`,
     };
   });
 };

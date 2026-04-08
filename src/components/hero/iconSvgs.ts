@@ -15,12 +15,9 @@ import {
   siVite,
 } from "simple-icons";
 import awsSvg from "../../assets/hero-icons/aws.svg?raw";
-import gitSvg from "../../assets/hero-icons/git.svg?raw";
 import vscodeSvg from "../../assets/hero-icons/vscode.svg?raw";
 import javaSvg from "../../assets/hero-icons/java.svg?raw";
-import nestSvg from "../../assets/hero-icons/nestjs.svg?raw";
 import pythonSvg from "../../assets/hero-icons/python.svg?raw";
-import reduxSvg from "../../assets/hero-icons/redux.svg?raw";
 import zustandSvg from "../../assets/hero-icons/zustand.svg?raw";
 import type { TechName } from "./types";
 
@@ -55,16 +52,16 @@ export const TECH_ICON_SVGS: Record<TechName, string> = {
   android: androidSvg,
   aws: awsSvg,
   github: githubSvg,
-  git: gitBrandSvg || gitSvg,
+  git: gitBrandSvg,
   java: javaSvg,
   js: javascriptSvg,
-  nest: nestBrandSvg || nestSvg,
+  nest: nestBrandSvg,
   next: nextSvg,
   node: nodeSvg,
   npm: npmSvg,
   python: pythonSvg,
   react: reactSvg,
-  redux: reduxBrandSvg || reduxSvg,
+  redux: reduxBrandSvg,
   springboot: springBootSvg,
   ts: typescriptSvg,
   vite: viteSvg,
