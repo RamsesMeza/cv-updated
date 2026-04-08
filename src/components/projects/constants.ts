@@ -4,6 +4,11 @@ import type { ProjectItem, ProjectKind } from "./types";
 import devPulseDashboardImage from "../../assets/projects/devpulse-dashboard.svg";
 import devPulseDashboardAnalyticsImage from "../../assets/projects/devpulse-dashboard-analytics.svg";
 import devPulseDashboardMobileImage from "../../assets/projects/devpulse-dashboard-mobile.svg";
+import bookingsCoreApiImage from "../../assets/projects/bookings-core-api.svg";
+import commerceControlImage from "../../assets/projects/commerce-control.svg";
+import identityGatewayImage from "../../assets/projects/identity-gateway.svg";
+import metricsStudioImage from "../../assets/projects/metrics-studio.svg";
+import automationLabImage from "../../assets/projects/automation-lab.svg";
 
 export const PROJECT_KIND_LABELS: Record<ProjectKind, string> = {
   "back-end": "Back end",
@@ -49,6 +54,11 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Servicio para reservas, disponibilidad y confirmaciones con reglas de negocio y despliegue en cloud.",
     tech: ["java", "springboot", "aws", "github"],
+    variant: "showcase",
+    image: {
+      alt: "Vista de Bookings Core API con estado de reservas, jobs y métricas operativas.",
+      src: bookingsCoreApiImage,
+    },
   },
   {
     id: "commerce-control",
@@ -57,6 +67,11 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Aplicación interna para operaciones e inventario con workflows rápidos para soporte y logística.",
     tech: ["next", "react", "ts", "redux"],
+    variant: "showcase",
+    image: {
+      alt: "Vista de Commerce Control con navegación lateral, estado de pedidos y tareas.",
+      src: commerceControlImage,
+    },
   },
   {
     id: "identity-gateway",
@@ -65,6 +80,11 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Gateway de autenticación y permisos para consolidar login, emisión de tokens y auditoría.",
     tech: ["node", "nest", "aws", "git"],
+    variant: "showcase",
+    image: {
+      alt: "Vista de Identity Gateway con panel de seguridad, permisos y auditoría.",
+      src: identityGatewayImage,
+    },
   },
   {
     id: "metrics-studio",
@@ -73,6 +93,11 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Workspace visual para explorar funnels, cohortes y rendimiento comercial con foco en claridad de datos.",
     tech: ["angular", "ts", "vite", "npm"],
+    variant: "showcase",
+    image: {
+      alt: "Vista de Metrics Studio con panel de KPIs y gráficos comparativos.",
+      src: metricsStudioImage,
+    },
   },
   {
     id: "automation-lab",
@@ -81,6 +106,11 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Backend orientado a jobs programados, integraciones y automatización operativa entre servicios.",
     tech: ["python", "aws", "node", "github"],
+    variant: "showcase",
+    image: {
+      alt: "Vista de Automation Lab con pipelines, workers y estados de ejecución.",
+      src: automationLabImage,
+    },
   },
 ];
 
