@@ -2,6 +2,10 @@ import type { TechItem } from "./types";
 
 export const TECH_STACK: readonly TechItem[] = [
   {
+    name: "dotnet",
+    label: ".NET",
+  },
+  {
     name: "node",
     label: "Node.js",
   },
@@ -16,6 +20,26 @@ export const TECH_STACK: readonly TechItem[] = [
   {
     name: "js",
     label: "JavaScript",
+  },
+  {
+    name: "html",
+    label: "HTML",
+  },
+  {
+    name: "css",
+    label: "CSS",
+  },
+  {
+    name: "php",
+    label: "PHP",
+  },
+  {
+    name: "jwt",
+    label: "JWT",
+  },
+  {
+    name: "mysql",
+    label: "MySQL",
   },
   {
     name: "next",
@@ -34,12 +58,24 @@ export const TECH_STACK: readonly TechItem[] = [
     label: "Git",
   },
   {
+    name: "express",
+    label: "Express",
+  },
+  {
+    name: "docker",
+    label: "Docker",
+  },
+  {
     name: "react",
     label: "React",
   },
   {
     name: "redux",
     label: "Redux",
+  },
+  {
+    name: "antdesign",
+    label: "Ant Design",
   },
   {
     name: "zustand",
@@ -77,19 +113,44 @@ export const TECH_STACK: readonly TechItem[] = [
     name: "aws",
     label: "AWS",
   },
+  {
+    name: "strapi",
+    label: "Strapi",
+  },
+  {
+    name: "postgresql",
+    label: "PostgreSQL",
+  },
+  {
+    name: "wordpress",
+    label: "WordPress",
+  },
+  {
+    name: "woocommerce",
+    label: "WooCommerce",
+  },
 ] as const;
 
 const TECH_CLOUD_SEQUENCE_BASE = [
+  "dotnet",
   "node",
   "nest",
   "vscode",
   "js",
+  "html",
+  "css",
+  "php",
+  "jwt",
+  "mysql",
   "next",
   "npm",
   "github",
   "git",
+  "express",
+  "docker",
   "react",
   "redux",
+  "antdesign",
   "zustand",
   "ts",
   "angular",
@@ -99,8 +160,13 @@ const TECH_CLOUD_SEQUENCE_BASE = [
   "android",
   "python",
   "aws",
+  "strapi",
+  "postgresql",
+  "wordpress",
+  "woocommerce",
   "react",
   "ts",
+  "dotnet",
   "node",
   "next",
   "git",
@@ -109,6 +175,8 @@ const TECH_CLOUD_SEQUENCE_BASE = [
   "aws",
   "vscode",
   "github",
+  "express",
+  "docker",
   "npm",
   "java",
   "vite",
@@ -116,7 +184,15 @@ const TECH_CLOUD_SEQUENCE_BASE = [
   "springboot",
   "angular",
   "android",
+  "html",
+  "css",
+  "php",
+  "jwt",
+  "mysql",
   "zustand",
+  "antdesign",
+  "strapi",
+  "postgresql",
   "nest",
   "node",
   "react",

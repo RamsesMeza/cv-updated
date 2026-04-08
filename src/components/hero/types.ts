@@ -1,14 +1,23 @@
 export type TechName =
+  | "dotnet"
   | "node"
   | "nest"
   | "vscode"
   | "js"
+  | "html"
+  | "css"
+  | "php"
+  | "jwt"
+  | "mysql"
   | "next"
   | "npm"
   | "github"
   | "git"
+  | "express"
+  | "docker"
   | "react"
   | "redux"
+  | "antdesign"
   | "zustand"
   | "ts"
   | "angular"
@@ -17,7 +26,11 @@ export type TechName =
   | "springboot"
   | "android"
   | "python"
-  | "aws";
+  | "aws"
+  | "strapi"
+  | "postgresql"
+  | "wordpress"
+  | "woocommerce";
 
 export interface TechItem {
   name: TechName;
