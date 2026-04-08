@@ -143,6 +143,7 @@ const ProjectSection = () => {
 
   return (
     <section
+      id="projects"
       aria-labelledby="projects-title"
       className="projects-section relative overflow-hidden px-4 pb-24 pt-12 sm:px-6 lg:px-10"
     >
