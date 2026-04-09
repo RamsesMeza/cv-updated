@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useRouter } from "../../router/router";
 import "../../styles/navbar.css";
 
 const NAV_LINKS = [
@@ -15,11 +16,33 @@ const NAV_LINKS = [
 ] as const;
 
 const Navbar = () => {
-  const [activeSection, setActiveSection] = useState<(typeof NAV_LINKS)[number]["id"]>("inicio");
+  const { location } = useRouter();
+  const [activeSection, setActiveSection] = useState<(typeof NAV_LINKS)[number]["id"]>(
+    location.pathname === "/" ? "inicio" : "projects",
+  );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
+    const handleScroll = (): void => {
+      setIsScrolled(window.scrollY > 18);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isHomePage) {
+      setActiveSection("projects");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visibleEntry = entries
@@ -44,18 +67,10 @@ const Navbar = () => {
       }
     });
 
-    const handleScroll = (): void => {
-      setIsScrolled(window.scrollY > 18);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isHomePage]);
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -79,13 +94,19 @@ const Navbar = () => {
     setIsMenuOpen(false);
   };
 
+  const getNavTarget = (hash: string): string => (isHomePage ? hash : `/${hash}`);
+
   return (
     <header className="navbar-root">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         <div
           className={`navbar-shell ${isScrolled ? "navbar-shell-scrolled" : ""}`}
         >
-          <a href="#inicio" className="navbar-brand" onClick={handleLinkClick}>
+          <Link
+            to={getNavTarget("#inicio")}
+            className="navbar-brand"
+            onClick={handleLinkClick}
+          >
             <span className="navbar-brand-mark" aria-hidden="true">
               CV
             </span>
@@ -93,28 +114,28 @@ const Navbar = () => {
               <span className="navbar-brand-label">Portfolio</span>
               <span className="navbar-brand-subtitle">Front end y fullstack</span>
             </span>
-          </a>
+          </Link>
 
           <nav className="navbar-links" aria-label="Navegacion principal">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
 
               return (
-                <a
+                <Link
                   key={link.id}
-                  href={link.href}
+                  to={getNavTarget(link.href)}
                   className={`navbar-link ${isActive ? "navbar-link-active" : ""}`}
                 >
                   {link.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           <div className="hidden md:flex">
-            <a href="#projects" className="navbar-cta">
+            <Link to={getNavTarget("#projects")} className="navbar-cta">
               Ver proyectos
-            </a>
+            </Link>
           </div>
 
           <button
@@ -140,21 +161,25 @@ const Navbar = () => {
               const isActive = activeSection === link.id;
 
               return (
-                <a
+                <Link
                   key={link.id}
-                  href={link.href}
+                  to={getNavTarget(link.href)}
                   className={`navbar-mobile-link ${
                     isActive ? "navbar-mobile-link-active" : ""
                   }`}
                   onClick={handleLinkClick}
                 >
                   {link.label}
-                </a>
+                </Link>
               );
             })}
-            <a href="#projects" className="navbar-mobile-cta" onClick={handleLinkClick}>
+            <Link
+              to={getNavTarget("#projects")}
+              className="navbar-mobile-cta"
+              onClick={handleLinkClick}
+            >
               Ver proyectos
-            </a>
+            </Link>
           </nav>
         </div>
       </div>

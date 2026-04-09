@@ -9,69 +9,13 @@ import {
 } from "./constants";
 import ProjectCard from "./ProjectCard";
 import ProjectGalleryModal from "./ProjectGalleryModal";
-import type { ProjectItem, ProjectKind, ProjectMedia } from "./types";
+import {
+  compareDisplayedProjects,
+  getProjectGalleryMedia,
+  normalizeSearch,
+} from "./utils";
+import type { ProjectItem, ProjectKind } from "./types";
 import type { TechName } from "../hero/types";
-
-const normalizeSearch = (value: string): string =>
-  value
-    .trim()
-    .toLocaleLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
-const getProjectDateValue = (value: string): number => {
-  const [year, month] = value.split("-").map(Number);
-
-  return Date.UTC(year, (month ?? 1) - 1, 1);
-};
-
-const compareProjectsByDateDesc = (left: ProjectItem, right: ProjectItem): number => {
-  const dateDifference =
-    getProjectDateValue(right.date.value) - getProjectDateValue(left.date.value);
-
-  if (dateDifference !== 0) {
-    return dateDifference;
-  }
-
-  return left.name.localeCompare(right.name);
-};
-
-const compareAnchorProjects = (left: ProjectItem, right: ProjectItem): number => {
-  const rankDifference = (left.anchorRank ?? Number.MAX_SAFE_INTEGER) - (right.anchorRank ?? Number.MAX_SAFE_INTEGER);
-
-  if (rankDifference !== 0) {
-    return rankDifference;
-  }
-
-  return compareProjectsByDateDesc(left, right);
-};
-
-const compareDisplayedProjects = (left: ProjectItem, right: ProjectItem): number => {
-  const leftIsAnchor = left.anchorRank !== undefined;
-  const rightIsAnchor = right.anchorRank !== undefined;
-
-  if (leftIsAnchor && rightIsAnchor) {
-    return compareAnchorProjects(left, right);
-  }
-
-  if (leftIsAnchor) {
-    return -1;
-  }
-
-  if (rightIsAnchor) {
-    return 1;
-  }
-
-  return compareProjectsByDateDesc(left, right);
-};
-
-const getProjectGalleryMedia = (project: ProjectItem): ProjectMedia[] => {
-  if (project.gallery && project.gallery.length > 0) {
-    return project.gallery;
-  }
-
-  return project.image ? [project.image] : [];
-};
 
 const ProjectSection = () => {
   const [searchValue, setSearchValue] = useState("");
@@ -119,8 +63,8 @@ const ProjectSection = () => {
       }
 
       if (event.key === "ArrowLeft") {
-        setActiveGalleryIndex((current) =>
-          (current - 1 + activeGalleryMedia.length) % activeGalleryMedia.length,
+        setActiveGalleryIndex(
+          (current) => (current - 1 + activeGalleryMedia.length) % activeGalleryMedia.length,
         );
       }
     };
