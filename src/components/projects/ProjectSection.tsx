@@ -36,6 +36,35 @@ const compareProjectsByDateDesc = (left: ProjectItem, right: ProjectItem): numbe
   return left.name.localeCompare(right.name);
 };
 
+const compareAnchorProjects = (left: ProjectItem, right: ProjectItem): number => {
+  const rankDifference = (left.anchorRank ?? Number.MAX_SAFE_INTEGER) - (right.anchorRank ?? Number.MAX_SAFE_INTEGER);
+
+  if (rankDifference !== 0) {
+    return rankDifference;
+  }
+
+  return compareProjectsByDateDesc(left, right);
+};
+
+const compareDisplayedProjects = (left: ProjectItem, right: ProjectItem): number => {
+  const leftIsAnchor = left.anchorRank !== undefined;
+  const rightIsAnchor = right.anchorRank !== undefined;
+
+  if (leftIsAnchor && rightIsAnchor) {
+    return compareAnchorProjects(left, right);
+  }
+
+  if (leftIsAnchor) {
+    return -1;
+  }
+
+  if (rightIsAnchor) {
+    return 1;
+  }
+
+  return compareProjectsByDateDesc(left, right);
+};
+
 const getProjectGalleryMedia = (project: ProjectItem): ProjectMedia[] => {
   if (project.gallery && project.gallery.length > 0) {
     return project.gallery;
@@ -167,7 +196,7 @@ const ProjectSection = () => {
     setActiveGalleryIndex(0);
   };
 
-  const filteredProjects = PROJECTS.filter((project) => {
+  const displayedProjects = PROJECTS.filter((project) => {
     const matchesKind =
       activeKindFilters.length === 0 || activeKindFilters.includes(project.kind);
     const matchesTech =
@@ -180,7 +209,7 @@ const ProjectSection = () => {
       normalizedSearch.length === 0 || haystack.includes(normalizedSearch);
 
     return matchesKind && matchesTech && matchesSearch;
-  }).toSorted(compareProjectsByDateDesc);
+  }).toSorted(compareDisplayedProjects);
 
   return (
     <section
@@ -410,16 +439,16 @@ const ProjectSection = () => {
               </div>
 
               <div className="project-results-count text-sm text-slate-300/76">
-                {filteredProjects.length} proyecto
-                {filteredProjects.length === 1 ? "" : "s"}
+                {displayedProjects.length} proyecto
+                {displayedProjects.length === 1 ? "" : "s"}
               </div>
             </div>
           </div>
         </div>
 
-        {filteredProjects.length > 0 ? (
+        {displayedProjects.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {filteredProjects.map((project) => (
+            {displayedProjects.map((project) => (
               <ProjectCard
                 key={project.id}
                 hasGallery={getProjectGalleryMedia(project).length > 0}
@@ -431,8 +460,7 @@ const ProjectSection = () => {
           </div>
         ) : (
           <div className="project-empty rounded-[28px] border border-dashed border-white/12 bg-white/[0.03] px-6 py-12 text-center text-slate-300/74">
-            No hay proyectos que coincidan con esa combinación de búsqueda y
-            filtros.
+            No hay proyectos disponibles para mostrar.
           </div>
         )}
 

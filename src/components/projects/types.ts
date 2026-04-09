@@ -30,6 +30,7 @@ export interface ProjectItem {
   kind: ProjectKind;
   summary: string;
   tech: TechName[];
+  anchorRank?: number;
   variant?: ProjectCardVariant;
   image?: ProjectMedia;
   gallery?: ProjectMedia[];

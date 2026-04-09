@@ -75,6 +75,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Diseno y lanzamiento de inseel.com con WooCommerce, pagos e inventario; definio el sistema de marca y acelero iteraciones usando Elementor.",
     tech: ["wordpress", "woocommerce", "html", "css"],
+    anchorRank: 3,
     variant: "showcase",
     image: {
       alt: "Vista principal de Inseel con slider de alarmas, categorias destacadas y formas de pago.",
@@ -133,6 +134,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Migracion de WordPress a un stack moderno con Next.js, Strapi y hosting en AWS; entrego mejor rendimiento, soporte multilingue y flujos de contenido mantenibles.",
     tech: ["next", "strapi", "postgresql", "aws"],
+    anchorRank: 1,
     variant: "showcase",
     image: {
       alt: "Vista principal de Causa Natura Media con portada editorial, menu superior y modulos destacados.",
@@ -164,6 +166,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Plataforma de autoservicio para validar adeudos de agua en minutos; las constancias PDF automatizadas redujeron 80% el procesamiento manual.",
     tech: ["springboot", "jwt", "mysql", "react", "antdesign"],
+    anchorRank: 2,
     variant: "showcase",
     image: {
       alt: "Vista principal del sistema notarial con inicio de sesion para consulta de adeudos.",
