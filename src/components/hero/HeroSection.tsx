@@ -1,11 +1,15 @@
 import { useMemo, useRef } from "react";
 import TechBackground from "./TechBackground";
 import { TECH_STACK } from "./constants";
+import { TECH_ICON_SVGS } from "./iconSvgs";
 import { useMouseProximity } from "./hooks/useMouseProximity";
 import { generateTechCloud } from "./utils";
 import heroPortrait from "../../assets/hero-portrait.jpeg";
 import "../../styles/hero.css";
 import type { HeroSectionProps } from "./types";
+
+const RESUME_FILE_URL = `${import.meta.env.BASE_URL}ramses-meza-cv.pdf`;
+const GITHUB_PROFILE_URL = "https://github.com/RamsesMeza";
 
 const HeroSection = ({ className }: HeroSectionProps) => {
   const sectionRef = useRef<HTMLDivElement | null>(null);
@@ -14,6 +18,7 @@ const HeroSection = ({ className }: HeroSectionProps) => {
 
   return (
     <section
+      id="inicio"
       aria-labelledby="hero-title"
       className={`bg-hero-radial relative flex min-h-[80vh] items-center justify-center overflow-hidden pb-10 pt-28 sm:pt-28 ${className ?? ""}`}
     >
@@ -57,6 +62,44 @@ const HeroSection = ({ className }: HeroSectionProps) => {
               Combino interfaces claras, lógica robusta y una ejecución enfocada
               en rendimiento, mantenibilidad y experiencia de usuario.
             </p>
+
+            <div className="hero-actions mt-8">
+              <a
+                href={RESUME_FILE_URL}
+                download="Ramses-Meza-CV.pdf"
+                className="hero-action-button hero-action-button-primary"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="hero-action-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 3V15" />
+                  <path d="M7 10L12 15L17 10" />
+                  <path d="M5 19H19" />
+                </svg>
+                Descargar CV
+              </a>
+
+              <a
+                href={GITHUB_PROFILE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="hero-action-button hero-action-button-secondary"
+              >
+                <span
+                  aria-hidden="true"
+                  className="hero-action-icon hero-action-icon-brand"
+                  dangerouslySetInnerHTML={{ __html: TECH_ICON_SVGS.github }}
+                />
+                Ir a GitHub
+              </a>
+            </div>
           </div>
         </div>
       </div>
