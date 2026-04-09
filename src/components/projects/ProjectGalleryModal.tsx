@@ -1,8 +1,8 @@
-import type { ProjectImage } from "./types";
+import type { ProjectMedia } from "./types";
 
 interface ProjectGalleryModalProps {
   currentIndex: number;
-  images: ProjectImage[];
+  media: ProjectMedia[];
   projectName: string;
   onClose: () => void;
   onNext: () => void;
@@ -10,24 +10,61 @@ interface ProjectGalleryModalProps {
   onSelectIndex: (index: number) => void;
 }
 
+const renderGalleryMedia = (
+  media: ProjectMedia,
+  className: string,
+  options?: {
+    autoPlay?: boolean;
+    controls?: boolean;
+    loop?: boolean;
+    muted?: boolean;
+  },
+) => {
+  if (media.kind === "video") {
+    const {
+      autoPlay = false,
+      controls = false,
+      loop = false,
+      muted = false,
+    } = options ?? {};
+
+    return (
+      <video
+        aria-label={media.alt}
+        src={media.src}
+        poster={media.poster}
+        className={className}
+        autoPlay={autoPlay}
+        controls={controls}
+        loop={loop}
+        muted={muted}
+        playsInline
+        preload="metadata"
+      />
+    );
+  }
+
+  return <img alt={media.alt} src={media.src} className={className} />;
+};
+
 const ProjectGalleryModal = ({
   currentIndex,
-  images,
+  media,
   projectName,
   onClose,
   onNext,
   onPrevious,
   onSelectIndex,
 }: ProjectGalleryModalProps) => {
-  const currentImage = images[currentIndex];
-  const hasMultipleImages = images.length > 1;
+  const currentMedia = media[currentIndex];
+  const hasMultipleMedia = media.length > 1;
 
   return (
     <div
       className="project-gallery-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label={`Galeria de imagenes de ${projectName}`}
+      aria-label={`Galeria multimedia de ${projectName}`}
       onClick={onClose}
     >
       <div
@@ -60,17 +97,17 @@ const ProjectGalleryModal = ({
           </div>
 
           <div className="project-gallery-counter">
-            {currentIndex + 1} / {images.length}
+            {currentIndex + 1} / {media.length}
           </div>
         </div>
 
         <div className="project-gallery-stage">
-          {hasMultipleImages ? (
+          {hasMultipleMedia ? (
             <button
               type="button"
               onClick={onPrevious}
               className="project-gallery-nav project-gallery-nav-left"
-              aria-label="Imagen anterior"
+              aria-label="Elemento anterior"
             >
               <svg
                 viewBox="0 0 20 20"
@@ -85,20 +122,21 @@ const ProjectGalleryModal = ({
             </button>
           ) : null}
 
-          <div className="project-gallery-image-frame">
-            <img
-              alt={currentImage.alt}
-              src={currentImage.src}
-              className="project-gallery-image"
-            />
+          <div className="project-gallery-media-frame">
+            {renderGalleryMedia(currentMedia, "project-gallery-media", {
+              autoPlay: true,
+              controls: true,
+              loop: true,
+              muted: true,
+            })}
           </div>
 
-          {hasMultipleImages ? (
+          {hasMultipleMedia ? (
             <button
               type="button"
               onClick={onNext}
               className="project-gallery-nav project-gallery-nav-right"
-              aria-label="Imagen siguiente"
+              aria-label="Elemento siguiente"
             >
               <svg
                 viewBox="0 0 20 20"
@@ -114,23 +152,22 @@ const ProjectGalleryModal = ({
           ) : null}
         </div>
 
-        {hasMultipleImages ? (
+        {hasMultipleMedia ? (
           <div className="project-gallery-thumbs">
-            {images.map((image, index) => (
+            {media.map((item, index) => (
               <button
-                key={`${image.src}-${index}`}
+                key={`${item.src}-${index}`}
                 type="button"
                 onClick={() => onSelectIndex(index)}
                 className={`project-gallery-thumb ${
                   index === currentIndex ? "project-gallery-thumb-active" : ""
                 }`}
-                aria-label={`Ver imagen ${index + 1}`}
+                aria-label={`Ver elemento ${index + 1}`}
               >
-                <img
-                  alt=""
-                  src={image.src}
-                  className="project-gallery-thumb-image"
-                />
+                {renderGalleryMedia(item, "project-gallery-thumb-media")}
+                {item.kind === "video" ? (
+                  <span className="project-gallery-thumb-badge">Video</span>
+                ) : null}
               </button>
             ))}
           </div>

@@ -1,6 +1,32 @@
 import { TECH_ICON_SVGS } from "../hero/iconSvgs";
 import { PROJECT_KIND_LABELS } from "./constants";
-import type { ProjectCardProps } from "./types";
+import type { ProjectCardProps, ProjectMedia } from "./types";
+
+const renderProjectCardMedia = (media: ProjectMedia) => {
+  if (media.kind === "video") {
+    return (
+      <video
+        aria-label={media.alt}
+        src={media.src}
+        poster={media.poster}
+        className="project-card-media-element block h-52 w-full object-cover object-top"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+      />
+    );
+  }
+
+  return (
+    <img
+      alt={media.alt}
+      src={media.src}
+      className="project-card-media-element block h-52 w-full object-cover object-top"
+    />
+  );
+};
 
 const ProjectCard = ({
   project,
@@ -10,6 +36,7 @@ const ProjectCard = ({
 }: ProjectCardProps) => {
   const variant = project.variant ?? "default";
   const isInteractive = hasGallery && onOpenGallery;
+  const previewMedia = project.image ?? project.gallery?.[0];
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>): void => {
     if (!isInteractive) {
@@ -36,23 +63,22 @@ const ProjectCard = ({
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,216,75,0.14),transparent_36%)] opacity-80" />
       <div className="relative z-[1] flex h-full flex-col gap-5">
-        {variant === "showcase" && project.image ? (
+        {variant === "showcase" && previewMedia ? (
           <div className="project-card-media-wrapper px-4 pt-4 sm:px-5 sm:pt-5">
             <div className="project-card-media overflow-hidden rounded-[22px] border border-white/10 bg-[#08101d]">
-              <img
-                alt={project.image.alt}
-                src={project.image.src}
-                className="block h-52 w-full object-cover object-top"
-              />
+              {renderProjectCardMedia(previewMedia)}
             </div>
           </div>
         ) : null}
 
         <div className={`flex h-full flex-col gap-5 ${variant === "showcase" ? "px-4 pb-4 sm:px-5 sm:pb-5" : ""}`}>
           <div className="flex items-start justify-between gap-4">
-            <span className="inline-flex h-6 items-center rounded-full border border-[#f5d84b]/18 bg-[#f5d84b]/10 px-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f5d84b]">
-              {PROJECT_KIND_LABELS[project.kind]}
-            </span>
+            <div className="project-card-meta">
+              <span className="inline-flex h-6 items-center rounded-full border border-[#f5d84b]/18 bg-[#f5d84b]/10 px-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f5d84b]">
+                {PROJECT_KIND_LABELS[project.kind]}
+              </span>
+              <span className="project-card-date">{project.date.label}</span>
+            </div>
 
             <div className="flex flex-wrap items-center justify-end gap-3">
               {project.tech.map((techName) => (

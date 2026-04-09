@@ -14,9 +14,14 @@ import notarySystemSecondaryImage from "../../assets/projects/notary-system-2.jp
 import javaCourseImage from "../../assets/projects/java-course.jpg";
 import gitGithubCourseImage from "../../assets/projects/git-github-course.jpg";
 
+const PROJECT_VIDEO_DEMO_URL =
+  "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+
 export const PROJECT_KIND_LABELS: Record<ProjectKind, string> = {
   "back-end": "Back end",
   "front-end": "Front end",
+  fullstack: "Fullstack",
+  courses: "Cursos",
 };
 
 export const TECH_LABELS = Object.fromEntries(
@@ -25,8 +30,47 @@ export const TECH_LABELS = Object.fromEntries(
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "demo-card-con-video",
+    name: "Demo de tarjeta con video",
+    date: {
+      label: "2026",
+      value: "2026-04",
+    },
+    kind: "front-end",
+    summary:
+      "Ejemplo visual para validar tarjetas showcase con video autoplay, poster y galeria mixta entre imagenes y video.",
+    tech: ["react", "ts", "vite", "css"],
+    variant: "showcase",
+    image: {
+      kind: "video",
+      alt: "Video de ejemplo para la tarjeta showcase con soporte multimedia.",
+      src: PROJECT_VIDEO_DEMO_URL,
+      poster: causaNaturaMediaImage,
+    },
+    gallery: [
+      {
+        kind: "video",
+        alt: "Video de ejemplo para la tarjeta showcase con soporte multimedia.",
+        src: PROJECT_VIDEO_DEMO_URL,
+        poster: causaNaturaMediaImage,
+      },
+      {
+        alt: "Poster usado como respaldo visual para la demo de video.",
+        src: causaNaturaMediaImage,
+      },
+      {
+        alt: "Vista secundaria para probar una galeria combinada de imagen y video.",
+        src: causaNaturaMediaSecondaryImage,
+      },
+    ],
+  },
+  {
     id: "tienda-corporativa-inseel",
     name: "Tienda Corporativa Inseel",
+    date: {
+      label: "2023",
+      value: "2023-10",
+    },
     kind: "front-end",
     summary:
       "Diseno y lanzamiento de inseel.com con WooCommerce, pagos e inventario; definio el sistema de marca y acelero iteraciones usando Elementor.",
@@ -54,6 +98,10 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "e-commerce-tecnoimports",
     name: "E-commerce Tecnoimports",
+    date: {
+      label: "2023",
+      value: "2023-04",
+    },
     kind: "front-end",
     summary:
       "Tienda WordPress/WooCommerce personalizada replicando la identidad de marca y ofreciendo una UX consistente en desktop y movil.",
@@ -77,7 +125,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "rediseno-causanatura-media",
     name: "Rediseño Causanatura Media",
-    kind: "front-end",
+    date: {
+      label: "2024",
+      value: "2024-11",
+    },
+    kind: "fullstack",
     summary:
       "Migracion de WordPress a un stack moderno con Next.js, Strapi y hosting en AWS; entrego mejor rendimiento, soporte multilingue y flujos de contenido mantenibles.",
     tech: ["next", "strapi", "postgresql", "aws"],
@@ -104,7 +156,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "sistema-de-adeudos-notariales",
     name: "Sistema de adeudos notariales",
-    kind: "back-end",
+    date: {
+      label: "2024",
+      value: "2024-05",
+    },
+    kind: "fullstack",
     summary:
       "Plataforma de autoservicio para validar adeudos de agua en minutos; las constancias PDF automatizadas redujeron 80% el procesamiento manual.",
     tech: ["springboot", "jwt", "mysql", "react", "antdesign"],
@@ -127,7 +183,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "curso-de-java-devtalles",
     name: "Curso de Java en DevTalles",
-    kind: "back-end",
+    date: {
+      label: "2025",
+      value: "2025-06",
+    },
+    kind: "courses",
     summary:
       "Curso publicado en DevTalles.com para cubrir sintaxis, POO, colecciones y bases solidas de Java con ejercicios guiados, ejemplos claros y enfoque practico para acelerar el aprendizaje.",
     tech: ["java"],
@@ -140,7 +200,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "curso-de-git-y-github-devtalles",
     name: "Curso de Git y GitHub en DevTalles",
-    kind: "back-end",
+    date: {
+      label: "2025",
+      value: "2025-09",
+    },
+    kind: "courses",
     summary:
       "Curso enfocado en control de versiones, ramas, colaboracion y flujos de trabajo reales con Git y GitHub, orientado a acelerar equipos y mejorar la calidad de entrega.",
     tech: ["git", "github"],
@@ -153,6 +217,10 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "plataforma-de-gestion-de-cursos",
     name: "Plataforma de Gestión de Cursos",
+    date: {
+      label: "2021",
+      value: "2021-03",
+    },
     kind: "back-end",
     summary:
       "Modulos MVC en .NET para orquestar flujos de estudiantes, instructores y documentos; habilito CRUD completo con validaciones robustas y almacenamiento en S3.",
@@ -161,7 +229,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "plataforma-de-certificacion-286",
     name: "Plataforma de Certificación 286",
-    kind: "back-end",
+    date: {
+      label: "2022",
+      value: "2022-08",
+    },
+    kind: "fullstack",
     summary:
       "APIs modulares en Node.js y Express con SPA en React/Redux y CI/CD sobre AWS; automatizo despliegues con Docker y GitHub Actions para acortar releases.",
     tech: ["node", "express", "react", "redux", "aws", "docker", "github"],
@@ -169,12 +241,19 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 const projectTechNames = new Set<TechName>();
+const projectKinds = new Set<ProjectKind>();
 
 for (const project of PROJECTS) {
+  projectKinds.add(project.kind);
+
   for (const techName of project.tech) {
     projectTechNames.add(techName);
   }
 }
+
+export const PROJECT_KIND_FILTERS = Array.from(projectKinds).sort((left, right) =>
+  PROJECT_KIND_LABELS[left].localeCompare(PROJECT_KIND_LABELS[right]),
+);
 
 export const PROJECT_TECH_FILTERS = Array.from(projectTechNames).sort((left, right) =>
   TECH_LABELS[left].localeCompare(TECH_LABELS[right]),

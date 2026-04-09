@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import "../../styles/projects.css";
 import {
+  PROJECT_KIND_FILTERS,
   PROJECT_KIND_LABELS,
   PROJECT_TECH_FILTERS,
   PROJECTS,
@@ -8,10 +9,8 @@ import {
 } from "./constants";
 import ProjectCard from "./ProjectCard";
 import ProjectGalleryModal from "./ProjectGalleryModal";
-import type { ProjectImage, ProjectItem, ProjectKind } from "./types";
+import type { ProjectItem, ProjectKind, ProjectMedia } from "./types";
 import type { TechName } from "../hero/types";
-
-type ProjectKindFilter = "all" | ProjectKind;
 
 const normalizeSearch = (value: string): string =>
   value
@@ -20,7 +19,24 @@ const normalizeSearch = (value: string): string =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 
-const getProjectGalleryImages = (project: ProjectItem): ProjectImage[] => {
+const getProjectDateValue = (value: string): number => {
+  const [year, month] = value.split("-").map(Number);
+
+  return Date.UTC(year, (month ?? 1) - 1, 1);
+};
+
+const compareProjectsByDateDesc = (left: ProjectItem, right: ProjectItem): number => {
+  const dateDifference =
+    getProjectDateValue(right.date.value) - getProjectDateValue(left.date.value);
+
+  if (dateDifference !== 0) {
+    return dateDifference;
+  }
+
+  return left.name.localeCompare(right.name);
+};
+
+const getProjectGalleryMedia = (project: ProjectItem): ProjectMedia[] => {
   if (project.gallery && project.gallery.length > 0) {
     return project.gallery;
   }
@@ -30,18 +46,21 @@ const getProjectGalleryImages = (project: ProjectItem): ProjectImage[] => {
 
 const ProjectSection = () => {
   const [searchValue, setSearchValue] = useState("");
-  const [activeKind, setActiveKind] = useState<ProjectKindFilter>("all");
+  const [activeKindFilters, setActiveKindFilters] = useState<ProjectKind[]>([]);
   const [isKindFilterOpen, setIsKindFilterOpen] = useState(false);
   const [activeTechFilters, setActiveTechFilters] = useState<TechName[]>([]);
   const [isTechFilterOpen, setIsTechFilterOpen] = useState(false);
+  const [techFilterSearchValue, setTechFilterSearchValue] = useState("");
   const [activeGalleryProject, setActiveGalleryProject] = useState<ProjectItem | null>(null);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const kindFilterRef = useRef<HTMLDivElement | null>(null);
   const techFilterRef = useRef<HTMLDivElement | null>(null);
   const deferredSearchValue = useDeferredValue(searchValue);
+  const deferredTechFilterSearchValue = useDeferredValue(techFilterSearchValue);
   const normalizedSearch = normalizeSearch(deferredSearchValue);
-  const activeGalleryImages = activeGalleryProject
-    ? getProjectGalleryImages(activeGalleryProject)
+  const normalizedTechFilterSearch = normalizeSearch(deferredTechFilterSearchValue);
+  const activeGalleryMedia = activeGalleryProject
+    ? getProjectGalleryMedia(activeGalleryProject)
     : [];
 
   useEffect(() => {
@@ -62,17 +81,17 @@ const ProjectSection = () => {
         setActiveGalleryProject(null);
       }
 
-      if (!activeGalleryProject || activeGalleryImages.length <= 1) {
+      if (!activeGalleryProject || activeGalleryMedia.length <= 1) {
         return;
       }
 
       if (event.key === "ArrowRight") {
-        setActiveGalleryIndex((current) => (current + 1) % activeGalleryImages.length);
+        setActiveGalleryIndex((current) => (current + 1) % activeGalleryMedia.length);
       }
 
       if (event.key === "ArrowLeft") {
         setActiveGalleryIndex((current) =>
-          (current - 1 + activeGalleryImages.length) % activeGalleryImages.length,
+          (current - 1 + activeGalleryMedia.length) % activeGalleryMedia.length,
         );
       }
     };
@@ -84,7 +103,7 @@ const ProjectSection = () => {
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [activeGalleryImages.length, activeGalleryProject]);
+  }, [activeGalleryMedia.length, activeGalleryProject]);
 
   useEffect(() => {
     if (!activeGalleryProject) {
@@ -99,11 +118,25 @@ const ProjectSection = () => {
     };
   }, [activeGalleryProject]);
 
+  useEffect(() => {
+    if (!isTechFilterOpen && techFilterSearchValue.length > 0) {
+      setTechFilterSearchValue("");
+    }
+  }, [isTechFilterOpen, techFilterSearchValue]);
+
   const toggleTechFilter = (techName: TechName): void => {
     setActiveTechFilters((current) =>
       current.includes(techName)
         ? current.filter((item) => item !== techName)
         : [...current, techName],
+    );
+  };
+
+  const toggleKindFilter = (kind: ProjectKind): void => {
+    setActiveKindFilters((current) =>
+      current.includes(kind)
+        ? current.filter((item) => item !== kind)
+        : [...current, kind],
     );
   };
 
@@ -114,12 +147,19 @@ const ProjectSection = () => {
         ? TECH_LABELS[activeTechFilters[0]]
         : `${activeTechFilters.length} tecnologías seleccionadas`;
   const kindFilterLabel =
-    activeKind === "all" ? "Todo" : PROJECT_KIND_LABELS[activeKind];
+    activeKindFilters.length === 0
+      ? "Todos los tipos"
+      : activeKindFilters.length === 1
+        ? PROJECT_KIND_LABELS[activeKindFilters[0]]
+        : `${activeKindFilters.length} tipos seleccionados`;
+  const filteredTechOptions = PROJECT_TECH_FILTERS.filter((techName) =>
+    normalizeSearch(TECH_LABELS[techName]).includes(normalizedTechFilterSearch),
+  );
 
   const openProjectGallery = (project: ProjectItem): void => {
-    const images = getProjectGalleryImages(project);
+    const media = getProjectGalleryMedia(project);
 
-    if (images.length === 0) {
+    if (media.length === 0) {
       return;
     }
 
@@ -128,10 +168,11 @@ const ProjectSection = () => {
   };
 
   const filteredProjects = PROJECTS.filter((project) => {
-    const matchesKind = activeKind === "all" || project.kind === activeKind;
-    const matchesTech = activeTechFilters.every((techName) =>
-      project.tech.includes(techName),
-    );
+    const matchesKind =
+      activeKindFilters.length === 0 || activeKindFilters.includes(project.kind);
+    const matchesTech =
+      activeTechFilters.length === 0 ||
+      activeTechFilters.some((techName) => project.tech.includes(techName));
     const haystack = normalizeSearch(
       `${project.name} ${project.summary} ${project.tech.join(" ")}`,
     );
@@ -139,7 +180,7 @@ const ProjectSection = () => {
       normalizedSearch.length === 0 || haystack.includes(normalizedSearch);
 
     return matchesKind && matchesTech && matchesSearch;
-  });
+  }).toSorted(compareProjectsByDateDesc);
 
   return (
     <section
@@ -162,8 +203,9 @@ const ProjectSection = () => {
             Proyectos y aplicaciones
           </h2>
           <p className="max-w-2xl text-base leading-8 text-slate-300/78">
-            Una grilla filtrable con trabajo de front end y back end,
-            reutilizando el mismo lenguaje visual y los mismos iconos del hero.
+            Una grilla filtrable con proyectos de front end, back end,
+            fullstack y cursos, reutilizando el mismo lenguaje visual y los
+            mismos iconos del hero.
           </p>
         </div>
 
@@ -234,40 +276,32 @@ const ProjectSection = () => {
 
                     {isKindFilterOpen ? (
                       <div className="project-multiselect-panel">
-                        <div className="project-multiselect-options">
+                        <div className="project-multiselect-header">
+                          <span>Selecciona uno o varios tipos</span>
                           <button
                             type="button"
-                            onClick={() => {
-                              setActiveKind("all");
-                              setIsKindFilterOpen(false);
-                            }}
-                            className={`project-dropdown-option ${
-                              activeKind === "all"
-                                ? "project-dropdown-option-active"
-                                : ""
-                            }`}
+                            onClick={() => setActiveKindFilters([])}
+                            className="project-multiselect-clear"
                           >
-                            Todo
+                            Limpiar
                           </button>
-                          {Object.entries(PROJECT_KIND_LABELS).map(
-                            ([value, label]) => (
-                              <button
-                                key={value}
-                                type="button"
-                                onClick={() => {
-                                  setActiveKind(value as ProjectKindFilter);
-                                  setIsKindFilterOpen(false);
-                                }}
-                                className={`project-dropdown-option ${
-                                  activeKind === value
-                                    ? "project-dropdown-option-active"
-                                    : ""
-                                }`}
-                              >
-                                {label}
-                              </button>
-                            ),
-                          )}
+                        </div>
+
+                        <div className="project-multiselect-options">
+                          {PROJECT_KIND_FILTERS.map((kind) => (
+                            <label
+                              key={kind}
+                              className="project-multiselect-option"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={activeKindFilters.includes(kind)}
+                                onChange={() => toggleKindFilter(kind)}
+                                className="project-multiselect-checkbox"
+                              />
+                              <span>{PROJECT_KIND_LABELS[kind]}</span>
+                            </label>
+                          ))}
                         </div>
                       </div>
                     ) : null}
@@ -322,22 +356,53 @@ const ProjectSection = () => {
                           </button>
                         </div>
 
-                        <div className="project-multiselect-options">
-                          {PROJECT_TECH_FILTERS.map((techName) => (
-                            <label
-                              key={techName}
-                              className="project-multiselect-option"
-                            >
-                              <input
-                                type="checkbox"
-                                checked={activeTechFilters.includes(techName)}
-                                onChange={() => toggleTechFilter(techName)}
-                                className="project-multiselect-checkbox"
-                              />
-                              <span>{TECH_LABELS[techName]}</span>
-                            </label>
-                          ))}
+                        <div className="project-multiselect-search-wrap">
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            className="project-search-icon"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.9"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <circle cx="11" cy="11" r="6.5" />
+                            <path d="M16 16L21 21" />
+                          </svg>
+                          <input
+                            value={techFilterSearchValue}
+                            onChange={(event) =>
+                              setTechFilterSearchValue(event.target.value)
+                            }
+                            placeholder="Buscar tecnología"
+                            className="project-search-input"
+                            type="search"
+                          />
                         </div>
+
+                        {filteredTechOptions.length > 0 ? (
+                          <div className="project-multiselect-options">
+                            {filteredTechOptions.map((techName) => (
+                              <label
+                                key={techName}
+                                className="project-multiselect-option"
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={activeTechFilters.includes(techName)}
+                                  onChange={() => toggleTechFilter(techName)}
+                                  className="project-multiselect-checkbox"
+                                />
+                                <span>{TECH_LABELS[techName]}</span>
+                              </label>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="project-multiselect-empty">
+                            No hay tecnologías que coincidan con esa búsqueda.
+                          </div>
+                        )}
                       </div>
                     ) : null}
                   </div>
@@ -357,7 +422,7 @@ const ProjectSection = () => {
             {filteredProjects.map((project) => (
               <ProjectCard
                 key={project.id}
-                hasGallery={getProjectGalleryImages(project).length > 0}
+                hasGallery={getProjectGalleryMedia(project).length > 0}
                 onOpenGallery={openProjectGallery}
                 project={project}
                 techLabels={TECH_LABELS}
@@ -371,22 +436,22 @@ const ProjectSection = () => {
           </div>
         )}
 
-        {activeGalleryProject && activeGalleryImages.length > 0 ? (
+        {activeGalleryProject && activeGalleryMedia.length > 0 ? (
           <ProjectGalleryModal
             currentIndex={activeGalleryIndex}
-            images={activeGalleryImages}
+            media={activeGalleryMedia}
             projectName={activeGalleryProject.name}
             onClose={() => setActiveGalleryProject(null)}
             onNext={() =>
               setActiveGalleryIndex(
-                (current) => (current + 1) % activeGalleryImages.length,
+                (current) => (current + 1) % activeGalleryMedia.length,
               )
             }
             onPrevious={() =>
               setActiveGalleryIndex(
                 (current) =>
-                  (current - 1 + activeGalleryImages.length) %
-                  activeGalleryImages.length,
+                  (current - 1 + activeGalleryMedia.length) %
+                  activeGalleryMedia.length,
               )
             }
             onSelectIndex={setActiveGalleryIndex}
