@@ -1,0 +1,160 @@
+.certifications-section {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.08), transparent 22%),
+    radial-gradient(circle at 86% 18%, rgba(245, 216, 75, 0.08), transparent 24%),
+    linear-gradient(180deg, #08121d 0%, #07101a 36%, #050b15 100%);
+}
+
+.certifications-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.certifications-orb-left {
+  top: 16%;
+  left: -4rem;
+  width: 13rem;
+  height: 13rem;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.certifications-orb-right {
+  top: 10%;
+  right: -4rem;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(245, 216, 75, 0.1);
+}
+
+.certification-card {
+  background:
+    linear-gradient(180deg, rgba(9, 18, 33, 0.98), rgba(7, 16, 31, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.9rem;
+  box-shadow: 0 32px 120px -64px rgba(0, 0, 0, 0.95);
+  display: block;
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.certification-card:hover,
+.certification-card:focus-visible {
+  border-color: rgba(245, 216, 75, 0.24);
+  box-shadow:
+    0 0 0 1px rgba(245, 216, 75, 0.1),
+    0 36px 120px -62px rgba(245, 216, 75, 0.18);
+  outline: none;
+  transform: translateY(-4px);
+}
+
+.certification-card-media {
+  position: relative;
+}
+
+.certification-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #09111e;
+}
+
+.certification-card-overlay {
+  align-items: flex-end;
+  background:
+    linear-gradient(180deg, rgba(7, 16, 31, 0.06), rgba(7, 16, 31, 0.94)),
+    radial-gradient(circle at top right, rgba(245, 216, 75, 0.18), transparent 32%);
+  display: flex;
+  inset: 0;
+  opacity: 0;
+  padding: 1.25rem;
+  position: absolute;
+  transition: opacity 180ms ease;
+}
+
+.certification-card:hover .certification-card-overlay,
+.certification-card:focus-visible .certification-card-overlay {
+  opacity: 1;
+}
+
+.certification-card-overlay-panel {
+  width: 100%;
+  border-radius: 1.4rem;
+  background: rgba(4, 8, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  padding: 1rem;
+}
+
+.certification-card-status {
+  align-items: center;
+  background: rgba(245, 216, 75, 0.12);
+  border: 1px solid rgba(245, 216, 75, 0.18);
+  border-radius: 9999px;
+  color: #fff4ab;
+  display: inline-flex;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  min-height: 2rem;
+  padding: 0 0.8rem;
+  text-transform: uppercase;
+}
+
+.certification-card-title {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin: 0.8rem 0 0;
+}
+
+.certification-card-summary {
+  color: rgba(226, 232, 240, 0.84);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  margin: 0.6rem 0 0;
+}
+
+.certification-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.certification-card-meta span {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  color: rgba(248, 250, 252, 0.92);
+  display: inline-flex;
+  font-size: 0.76rem;
+  font-weight: 600;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .certification-card-overlay {
+    opacity: 1;
+    padding: 0.9rem;
+  }
+
+  .certification-card-overlay-panel {
+    padding: 0.9rem;
+  }
+
+  .certification-card-title {
+    font-size: 1.18rem;
+  }
+}

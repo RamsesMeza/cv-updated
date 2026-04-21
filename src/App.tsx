@@ -1,4 +1,5 @@
 import Navbar from "./components/navbar/Navbar";
+import CertificationSection from "./components/certifications/CertificationSection";
 import HeroSection from "./components/hero/HeroSection";
 import ProjectDetailPage from "./components/projects/ProjectDetailPage";
 import ProjectSection from "./components/projects/ProjectSection";
@@ -42,6 +43,7 @@ const AppContent = () => {
       <>
         <HeroSection />
         <ProjectSection />
+        <CertificationSection />
       </>
     );
   } else if (projectSlug) {
